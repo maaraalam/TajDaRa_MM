@@ -1,19 +1,14 @@
-# TAJDARA M&M Universal v9
+# TAJDARA M&M v10
 
-Universal iPhone + Desktop PWA.
+## راه‌اندازی نسخهٔ جدید
 
-## v9 highlights
-- Dependency-free professional candlestick chart rendered locally (no external chart library required)
-- Always-visible Market Workspace with 15m / 30m / 1h / 4h / 1d
-- EMA20 / EMA50 overlays
-- Swing trend lines, BOS, CHoCH and liquidity sweep labels
-- Journal BUY/SELL markers and open Stop / TP levels on chart
-- Desktop watchlist sidebar + mobile-first responsive workspace
-- Multi-timeframe signal quality engine with confidence score
-- Signal quality gates: structure, higher-timeframe alignment, R:R and volatility
-- Cloudflare 24/7 worker upgraded to reduce low-value alerts and candle-noise
-- Smarter TAKE PROFIT alert when >1R profit combines with weakening structure
-- Telegram BUY / SELL / TAKE PROFIT / EXIT and high-impact news
+۱. فایل‌های وب داخل پوشهٔ بسته را در همان مسیر سایت قبلی منتشر کنید. برای نگه‌داشتن ژورنال و تنظیمات، همان آدرس سایت را باز کنید.
+۲. در Cloudflare کد Worker فعلی را با محتوای cloudflare-worker/worker.js به‌روز و Deploy کنید. از اتصال KV با نام WATCHES، کلیدها و زمان‌بندی قبلی استفاده کنید. فایل wrangler.toml نمونه است.
+۳. در Settings دکمهٔ Sync 24/7 Signal Watches را بزنید. برای بررسی اتصال از Send Telegram Test استفاده کنید.
+۴. در Alerts بازار، تایم‌فریم و نوع هشدار را انتخاب کنید. برای سیو سود، معامله در Journal باید خرید ثبت‌شده، موجودی باز و TP1 یا TP2 داشته باشد.
 
-## Upgrade
-Replace the files in GitHub Pages root with this package and deploy the included `cloudflare-worker/worker.js` to the existing Worker. Existing KV, secrets, pairing key and Telegram settings remain unchanged.
+## نمودار و هشدار
+
+روی کندل بروید یا آن را لمس کنید تا زمان و چهار قیمت زیر نمودار نمایش داده شود. در موبایل بازار را از فهرست بالای نمودار تغییر دهید.
+محدودهٔ ورود و ابطال با آخرین کندل بسته محاسبه می‌شود. Worker هر پنج دقیقه قیمت آخرین کندل دریافتی را با محدوده می‌سنجد. ممکن است عبور سریع بین دو بررسی دیده نشود.
+فاصلهٔ پیش‌هشدار ۰٫۵ درصد است. ورود به محدوده و رسیدن به هدف، مرحله‌های جداگانه‌اند. پس از همگام‌سازی از سایت HTTPS، لینک پیام نمودار همان بازار و تایم‌فریم را باز می‌کند. برچسب Alert کندل مربوط را در صورت حضور در بازهٔ نمایان نشان می‌دهد.
