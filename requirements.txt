@@ -1,0 +1,6 @@
+PyQt6>=6.5
+pyqtgraph>=0.13.3
+ccxt>=4.2
+pandas>=2.0
+numpy>=1.24
+requests[socks]>=2.31
