@@ -73,15 +73,15 @@
 <body>
   <div id="lockScreen" class="lock-screen">
     <div class="lock-card">
-      <div class="lock-logo">♛</div>
+      <div class="lock-logo"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div>
       <h1>TAJDARA M&M</h1>
       <div class="lock-sub">Secure local access</div>
       <div id="lockBody"><div class="security-note" id="startupStatus">Starting secure access…</div></div>
     </div>
   </div>
   <header class="topbar">
-    <div class="brand"><div class="crown">♛</div><div><h1>TAJDARA M&M <span class="version-badge">v8</span></h1><div class="tag">Universal Trader · Signals · Market Intelligence · Trade Journal</div></div></div>
-    <button id="refreshAll" class="icon-btn" aria-label="Refresh">↻</button>
+    <div class="brand"><div class="crown"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div><div><h1>TAJDARA M&M </h1><div class="tag">Universal Trader · Signals · Market Intelligence · Trade Journal</div></div></div>
+    <a href="gold.html" lang="fa" style="margin-left:auto;color:#e3b869;padding:10px;text-align:center">گزارش طلا</a><button style="margin-left:0" id="refreshAll" class="icon-btn" aria-label="Refresh">↻</button>
   </header>
   <main id="view"></main>
   <nav class="bottom-nav">
@@ -290,7 +290,7 @@ function attachProChartEvents(c,m){c.geometry=m;
     cursor.hidden=false;
     cursor.style.left=((g.left+(index+.5)*g.step)*rect.width/g.w)+'px';
     const show=n=>Number(n.toPrecision(10)).toLocaleString('en-US',{maximumSignificantDigits:10});
-    info.textContent=new Date(bar.t).toLocaleString('fa-IR')+'  |  باز '+show(bar.o)+'  ·  بالا '+show(bar.h)+'  ·  پایین '+show(bar.l)+'  ·  بسته '+show(bar.c);
+    info.textContent=new Date(bar.t).toLocaleString('fa-IR-u-nu-latn')+'  |  باز '+show(bar.o)+'  ·  بالا '+show(bar.h)+'  ·  پایین '+show(bar.l)+'  ·  بسته '+show(bar.c);
   }
   c.addEventListener('pointermove',inspect);c.addEventListener('pointerdown',inspect);
   c.addEventListener('pointerleave',()=>{cursor.hidden=true});
