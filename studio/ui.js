@@ -21,7 +21,7 @@ function compute(task,payload){
  if(!worker){worker=new Worker('./studio/runner.js');worker.onmessage=({data})=>{const p=pending.get(data.id);if(!p)return;pending.delete(data.id);data.error?p.reject(Error(data.error)):p.resolve(data.value);};worker.onerror=stopEngine;}
  return new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});worker.postMessage({id,task,payload});});
 }
-function markets(){return state.symbols.filter(x=>['TX','BN','NX'].includes(x.venue));}
+function markets(){return watchMarkets();}
 function selection(){const x=markets()[Number(el('market').value)];if(!x)throw Error('یک بازار دارای کندل به فهرست Markets اضافه کن.');return x;}
 function marketName(x){return esc(x.symbol)+' · '+esc(x.venue);}
 async function history(x,tf,count,min=55){
@@ -79,8 +79,10 @@ async function action(cmd){
      el('result').innerHTML=row(marketName(x)+' · '+esc(tf),num(out.bars)+' کندل · دورهٔ گرم‌کردن 250 کندل')+row('کل دوره',stats(out.all))+row('بخش نخست (70%)',stats(out.is_))+row('خارج از نمونه (30%)',stats(out.oos))+
        '<details><summary>معاملات بک‌تست</summary>'+out.trades.map(t=>row(esc(t.side)+' · '+esc(new Date(t.t_signal).toLocaleString('fa-IR-u-nu-latn')), 'ورود '+num(t.entry)+' · ابطال '+num(t.sl)+' · نتیجه '+num(t.r)+' R')).join('')+'</details>';
     }else{
-     const valid=out.valid&&out.confidence>=params.min_conf;
-     el('result').insertAdjacentHTML('beforeend',row(marketName(x),valid?esc(out.side)+' · '+esc(out.zone_type)+' · امتیاز '+num(out.confidence)+'<br>ورود '+num(out.entry)+' · ابطال '+num(out.sl)+'<br>اهداف '+out.tps.map(num).join(' / '):esc(out.reason||'امتیاز کمتر از حد انتخابی است.')));
+     const fresh=Object.entries(data).every(([t,rows])=>Date.now()-rows.at(-1).t<=2*tfMs(t)+60000);
+     const valid=fresh&&out.valid&&out.confidence>=params.min_conf;
+     el('result').insertAdjacentHTML(valid?'afterbegin':'beforeend',row(marketName(x),valid?(out.side==='LONG'?'موقعیت خرید':'موقعیت فروش')+' · '+esc(out.zone_type)+' · امتیاز '+num(out.confidence)+'<br>ورود '+num(out.entry)+' · ابطال '+num(out.sl)+'<br>اهداف '+out.tps.map(num).join(' / '):esc(!fresh?'دادهٔ تازه در دسترس نیست.':out.reason||'امتیاز کمتر از حد انتخابی است.')));
+     const card=valid?el('result').firstElementChild:el('result').lastElementChild;const chartButton=document.createElement('button');chartButton.textContent='مشاهدهٔ نمودار';chartButton.onclick=()=>{panel.close();desktop.tf=tf;openInstrument(x);};card.append(chartButton);
     }
    }catch(e){if(cmd!=='scan')throw e;el('result').insertAdjacentHTML('beforeend',row(marketName(x),esc(e.message)));}
   }
@@ -91,7 +93,7 @@ async function action(cmd){
    const cfg=risk(),book=read().book||{};
    const payload={book,risk:cfg};
    if(cmd==='paperOpen'){
-    const x=selection();if(!/USDT$/.test(x.symbol)||x.venue==='NX')throw Error('برای حساب USDT، یک جفت‌ارز تتری از Binance یا Toobit انتخاب کن.');
+    const x=selection();if(!/USDT$/.test(x.symbol)||x.venue==='NX')throw Error('برای حساب USDT، یک جفت‌ارز تتری از صرافی رمزارزی انتخاب کن.');
     const bars=await history(x,tf,60),last=bars.at(-1);
     if(Date.now()-last.t>tfMs(tf)*2+60000)throw Error('آخرین کندل قدیمی است. ثبت معامله متوقف شد.');
     Object.assign(payload,{bar:last.t,exchange:x.venue,sig:{tf,symbol:x.symbol,entry:last.c,sl:val('stop'),side:el('dir').value,tps:[val('target')]}});
