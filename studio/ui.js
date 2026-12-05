@@ -17,7 +17,7 @@ setInterval(()=>{if(panel.open&&!document.hidden&&!busy&&mode==='scan'&&el('auto
 const pending=new Map();
 function stopEngine(){worker?.terminate();worker=null;for(const p of pending.values())p.reject(Error('محاسبه متوقف شد.'));pending.clear();}
 function compute(task,payload){
- if(!panel.open)throw Error('میز معامله بسته شد.');
+ if(task!=='terminal'&&!panel.open)throw Error('میز معامله بسته شد.');
  if(!worker){worker=new Worker('./studio/runner.js');worker.onmessage=({data})=>{const p=pending.get(data.id);if(!p)return;pending.delete(data.id);data.error?p.reject(Error(data.error)):p.resolve(data.value);};worker.onerror=stopEngine;}
  return new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});worker.postMessage({id,task,payload});});
 }
@@ -118,6 +118,7 @@ async function action(cmd){
  if(next.phase==='done'&&session.phase!=='done')log.push({symbol:next.symbol,score:next.score,result:next.result});
  patch({session:next,log});drawLesson(next);
 }
+window.desktopAnalysis=q=>compute('terminal',q);
 el('launch').onclick=()=>{
  if(!document.querySelector('#lockScreen').classList.contains('hidden'))return;
  el('market').innerHTML=markets().map((x,i)=>'<option value="'+i+'">'+marketName(x)+'</option>').join('');

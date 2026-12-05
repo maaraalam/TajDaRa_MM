@@ -68,7 +68,7 @@
 #candleInfo{background:#16251c;color:#ecf2ec;padding:10px 14px;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
 #candleCursor{position:absolute;top:23px;bottom:44px;border-left:1px dashed #bec9bf;pointer-events:none}
 </style>
-  <title>TAJDARA M&M</title>
+  <title>TAJDARA M&amp;M | نمودار و سیگنال</title>
 <style>.lock-screen{background:radial-gradient(ellipse at 15% 10%,#294651,#0c1c26 64%)}
 .lock-card{background:#132c38;border-color:#3d5158}.lock-logo{background:#132c38}.lock-card .btn:not(.secondary){background:#eac88c;color:#152c37}.lock-card .lock-sub{color:#dbbf87}
 body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
@@ -81,7 +81,7 @@ body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
 .home-section{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-board h3{font-size:17px;margin:0}.home-section button{background:transparent;color:#efd199;border:1px solid #415862;border-radius:10px;padding:9px 12px;cursor:pointer}.home-figures{background:#162d38;border:1px solid #304954;border-radius:14px;gap:0;padding:5px}.home-figures>div{padding:8px 11px}.home-figures small,.home-board .venue{color:#adbfbe}.home-figures bdi{font-variant-numeric:tabular-nums;font-size:18px;display:block}.home-watch{background:#142b36;border:1px solid #304954;border-radius:14px;padding:0 13px;margin-top:9px;direction:ltr}.home-watch .market-row{border-color:#314550;cursor:pointer}.home-board button:focus-visible,.home-board a:focus-visible{outline:3px solid #ebcc8b}
 @media(min-width:700px){.home-tools,.home-figures{grid-template-columns:repeat(4,minmax(0,1fr))}.home-tile{padding:18px}.home-gold{min-height:104px}}
 </style>
-<link rel="stylesheet" href="./studio/style.css"><script defer src="./studio/ui.js"></script></head>
+<link rel="stylesheet" href="./studio/style.css"><script defer src="./studio/ui.js"></script><link rel="stylesheet" href="./terminal.css"></head>
 <body>
   <div id="lockScreen" class="lock-screen">
     <div class="lock-card" dir="rtl">
@@ -92,9 +92,10 @@ body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
     </div>
   </div>
   <header class="topbar">
-    <div class="brand"><div class="crown"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div><div><h1>TAJDARA M&M </h1><div class="tag">داشبورد معاملات</div></div></div>
+    <div class="brand"><div class="crown"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div><div><h1>TAJDARA M&M </h1><div class="tag">تحلیلگر اسمارت‌مانی</div></div></div>
     <a href="gold.html" lang="fa" style="margin-left:auto;color:#e3b869;padding:10px;text-align:center">گزارش طلا</a><button style="margin-left:0" id="refreshAll" class="icon-btn" aria-label="Refresh">↻</button>
   </header>
+<nav id="desk-nav" aria-label="تب‌های تاجدارا" dir="rtl"></nav>
   <button id="st-launch" hidden aria-hidden="true" tabindex="-1">میز معامله</button>
 <dialog id="studio" dir="rtl" lang="fa" aria-labelledby="st-title">
   <header><div><small>TAJDARA M&M</small><h2 id="st-title">میز معامله</h2></div><button id="st-close" aria-label="بازگشت به داشبورد">بازگشت</button></header>
@@ -104,7 +105,7 @@ body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
 </dialog>
 
 <main id="view"></main>
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" hidden style="display:none">
     <button class="nav-btn active" data-tab="dashboard"><span>⌂</span><small>خانه</small></button>
     <button class="nav-btn" data-tab="markets"><span>◫</span><small>بازار</small></button>
     <button class="nav-btn" data-tab="analysis"><span>⌁</span><small>تحلیل</small></button>
@@ -115,6 +116,7 @@ body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
     <button class="nav-btn" data-tab="settings"><span>⚙</span><small>تنظیمات</small></button>
   </nav>
   <div id="modal" class="modal hidden"><div id="modalCard" class="modal-card"></div></div>
+  <script src="./terminal.js"></script>
   <script>
 window.addEventListener('error',function(e){const b=document.getElementById('lockBody');if(b && !document.getElementById('lockAction')){b.innerHTML='<div class="lock-error">Startup error: '+String(e.message||'Unknown error')+'</div><div class="security-note">Refresh once. If this persists, replace the GitHub Pages files with the complete v8 package.</div>';}});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -177,7 +179,7 @@ const DEFAULTS={settings:{capital:400000000,riskPct:1,dxGoldPrice:0,timeframe:'1
  {venue:'NX',symbol:'ETHIRT',label:'ETH / IRT'},
  {venue:'DX',symbol:'GOLD18',label:'Digital Gold'}],journal:[],watches:[],dxHistory:[]};
 function load(){let x;try{x=JSON.parse(localStorage.getItem('tajdara_mm_v4')||'null')}catch{};let base=(typeof structuredClone==='function'?structuredClone(DEFAULTS):JSON.parse(JSON.stringify(DEFAULTS)));if(!x)return base;return {...base,...x,settings:{...base.settings,...(x.settings||{})},symbols:x.symbols||base.symbols,journal:x.journal||[],watches:x.watches||[],dxHistory:x.dxHistory||[]};}
-let state=load(),prices={},tab='dashboard',analysisCache={};
+let state=load(),prices={},tab='terminal',analysisCache={};
 let marketSelection={venue:(state.symbols?.[0]?.venue||'BN'),symbol:(state.symbols?.[0]?.symbol||'BTCUSDT'),tf:'1h'};let proChartState={rows:[],sig:null,viewCount:90,offset:0,dragX:null,canvas:null,ctx:null,venue:'',symbol:'',tf:'1h'};
 function save(){localStorage.setItem('tajdara_mm_v4',JSON.stringify(state));}
 function toast(t){let d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
@@ -187,9 +189,9 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})
 async function txTicker(symbol){let r=await fetch(`https://api.toobit.com/quote/v1/ticker/24hr?symbol=${encodeURIComponent(symbol)}`);let d=await r.json();if(Array.isArray(d))d=d[0];return {price:+(d.c||d.lastPrice||d.p||0),change:+(d.pcp||d.priceChangePercent||0)};}
 async function bnTicker(symbol){let r=await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${encodeURIComponent(symbol)}`);let d=await r.json();return {price:+(d.lastPrice||0),change:+(d.priceChangePercent||0)};}
 async function nxTicker(symbol){let r=await fetch(`https://apiv2.nobitex.ir/v3/orderbook/${encodeURIComponent(symbol)}`);let d=await r.json();let f=symbol.endsWith('IRT')?10:1;return {price:+d.lastTradePrice/f,change:0};}
-async function refreshPrices(){let tasks=state.symbols.map(async s=>{let k=pkey(s.venue,s.symbol);try{if(s.venue==='TX')prices[k]=await txTicker(s.symbol);else if(s.venue==='BN')prices[k]=await bnTicker(s.symbol);else if(s.venue==='NX')prices[k]=await nxTicker(s.symbol);else prices[k]={price:+state.settings.dxGoldPrice||0,change:0};}catch(e){prices[k]=prices[k]||{price:0,change:0,error:true}}});await Promise.all(tasks);if(tab!=='markets')render();}
-function nav(){$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
-function render(){document.body.classList.toggle("on-home",tab==="dashboard");nav();({dashboard:renderDashboard,markets:renderMarkets,analysis:renderAnalysis,planner:renderPlanner,journal:renderJournal,alerts:renderAlerts,news:renderNews,settings:renderSettings}[tab])();}
+async function refreshPrices(){let tasks=state.symbols.map(async s=>{let k=pkey(s.venue,s.symbol);try{if(s.venue==='TX')prices[k]=await txTicker(s.symbol);else if(s.venue==='BN')prices[k]=await bnTicker(s.symbol);else if(s.venue==='NX')prices[k]=await nxTicker(s.symbol);else prices[k]={price:+state.settings.dxGoldPrice||0,change:0};}catch(e){prices[k]=prices[k]||{price:0,change:0,error:true}}});await Promise.all(tasks);if(!['terminal','markets','settings','alerts','journal','planner'].includes(tab))render();}
+function nav(){window.markDeskTab?.();$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function render(){document.body.classList.toggle("on-home",tab==="dashboard");nav();({terminal:renderTerminal,dashboard:renderDashboard,markets:renderMarkets,analysis:renderAnalysis,planner:renderPlanner,journal:renderJournal,alerts:()=>{renderAlerts();mountThresholds()},news:renderNews,settings:renderSettings}[tab])();}
 function realizedPL(t){let buys=(t.fills||[]).filter(f=>f.type==='BUY'),sells=(t.fills||[]).filter(f=>f.type==='SELL');let bq=buys.reduce((a,x)=>a+x.qty,0),bc=buys.reduce((a,x)=>a+x.qty*x.price+(x.fee||0),0),sq=sells.reduce((a,x)=>a+x.qty,0),sv=sells.reduce((a,x)=>a+x.qty*x.price-(x.fee||0),0);let avg=bq?bc/bq:0;return {bq,sq,avg,pl:sv-sq*avg,open:Math.max(0,bq-sq)};}
 const homeTools=[
  ['scan','اسکنر بازار','تحلیل واچ‌لیست','M3 17l5-6 4 3 8-9 M16 5h4v4'],
@@ -344,10 +346,10 @@ function attachProChartEvents(c,m){c.geometry=m;
 function addSymbolModal(){modal(`<h2>Add Market</h2><div class="form-grid"><div class="field full"><label>Venue</label><select id="mVenue"><option>TX</option><option>BN</option><option>NX</option><option>DX</option></select></div><div class="field full"><label>Symbol</label><input id="mSymbol" placeholder="e.g. XRPUSDT or DOGEIRT"></div><div class="field full"><label>Display Name</label><input id="mLabel" placeholder="e.g. XRP / USDT"></div></div><div class="hr"></div><button class="btn block" onclick="addSymbol()">Add Market</button>`);}
 function addSymbol(){let venue=$('#mVenue').value,symbol=$('#mSymbol').value.trim().toUpperCase(),label=$('#mLabel').value.trim()||symbol;if(!symbol)return;state.symbols.push({venue,symbol,label});save();closeModal();render();refreshPrices();}
 function removeSymbol(v,s){state.symbols=state.symbols.filter(x=>!(x.venue===v&&x.symbol===s));save();render();}
-function tfToTX(tf){return {'15m':'15m','30m':'30m','1h':'1h','4h':'4h','1d':'1d'}[tf]||'1h'}
-function tfToNX(tf){return {'15m':15,'30m':30,'1h':60,'4h':240,'1d':'D'}[tf]||60}
-function tfMs(tf){return {'15m':900000,'30m':1800000,'1h':3600000,'4h':14400000,'1d':86400000}[tf]||3600000}
-async function candles(v,s,tf='1h',limit=120){try{if(v==='TX'){let endTime=Date.now(),startTime=endTime-limit*tfMs(tf);let r=await fetch(`https://api.toobit.com/quote/v1/klines?symbol=${encodeURIComponent(s)}&interval=${tfToTX(tf)}&startTime=${startTime}&endTime=${endTime}&limit=${limit}`),d=await r.json();if(d?.data)d=d.data;return (Array.isArray(d)?d:[]).map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+(x[5]||0)}));}if(v==='BN'){let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(s)}&interval=${tfToTX(tf)}&limit=${limit}`),d=await r.json();return (Array.isArray(d)?d:[]).map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+(x[5]||0)}));}if(v==='DX'){let h=(state.dxHistory||[]).filter(x=>x.price>0);if(!h.length&&state.settings.dxGoldPrice>0)h=[{t:Date.now(),price:+state.settings.dxGoldPrice}];return h.slice(-limit).map(x=>({t:+x.t,o:+x.price,h:+x.price,l:+x.price,c:+x.price,v:0}));}if(v==='NX'){let mult={'15m':900,'30m':1800,'1h':3600,'4h':14400,'1d':86400}[tf]||3600,to=Math.floor(Date.now()/1000),from=to-limit*mult;let r=await fetch(`https://apiv2.nobitex.ir/market/udf/history?symbol=${s}&resolution=${tfToNX(tf)}&from=${from}&to=${to}`),d=await r.json(),f=s.endsWith('IRT')?10:1;return (d.t||[]).map((_,i)=>({t:+d.t[i]*1000,o:+d.o[i]/f,h:+d.h[i]/f,l:+d.l[i]/f,c:+d.c[i]/f,v:+(d.v?.[i]||0)}));}}catch(e){}return[];}
+function tfToTX(tf){return {'5m':'5m','15m':'15m','30m':'30m','1h':'1h','4h':'4h','1d':'1d'}[tf]||'1h'}
+function tfToNX(tf){return {'5m':5,'15m':15,'30m':30,'1h':60,'4h':240,'1d':'D'}[tf]||60}
+function tfMs(tf){return {'5m':300000,'15m':900000,'30m':1800000,'1h':3600000,'4h':14400000,'1d':86400000}[tf]||3600000}
+async function candles(v,s,tf='1h',limit=120){try{if(v==='TX'){let endTime=Date.now(),startTime=endTime-limit*tfMs(tf);let r=await fetch(`https://api.toobit.com/quote/v1/klines?symbol=${encodeURIComponent(s)}&interval=${tfToTX(tf)}&startTime=${startTime}&endTime=${endTime}&limit=${limit}`),d=await r.json();if(d?.data)d=d.data;return (Array.isArray(d)?d:[]).map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+(x[5]||0)}));}if(v==='BN'){let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(s)}&interval=${tfToTX(tf)}&limit=${limit}`),d=await r.json();return (Array.isArray(d)?d:[]).map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+(x[5]||0)}));}if(v==='DX'){let h=(state.dxHistory||[]).filter(x=>x.price>0);if(!h.length&&state.settings.dxGoldPrice>0)h=[{t:Date.now(),price:+state.settings.dxGoldPrice}];return h.slice(-limit).map(x=>({t:+x.t,o:+x.price,h:+x.price,l:+x.price,c:+x.price,v:0}));}if(v==='NX'){let mult={'5m':300,'15m':900,'30m':1800,'1h':3600,'4h':14400,'1d':86400}[tf]||3600,to=Math.floor(Date.now()/1000),from=to-limit*mult;let r=await fetch(`https://apiv2.nobitex.ir/market/udf/history?symbol=${s}&resolution=${tfToNX(tf)}&from=${from}&to=${to}`),d=await r.json(),f=s.endsWith('IRT')?10:1;return (d.t||[]).map((_,i)=>({t:+d.t[i]*1000,o:+d.o[i]/f,h:+d.h[i]/f,l:+d.l[i]/f,c:+d.c[i]/f,v:+(d.v?.[i]||0)}));}}catch(e){}return[];}
 function ema(vals,n){if(!vals.length)return 0;let k=2/(n+1),e=vals[0];for(let i=1;i<vals.length;i++)e=vals[i]*k+e*(1-k);return e;}
 function rsi(vals,n=14){if(vals.length<n+1)return 50;let g=0,l=0;for(let i=vals.length-n;i<vals.length;i++){let d=vals[i]-vals[i-1];if(d>0)g+=d;else l-=d;}g/=n;l/=n;if(!l)return 100;return 100-100/(1+g/l);}
 function atr(rows,n=14){if(rows.length<2)return 0;let trs=[];for(let i=1;i<rows.length;i++){let x=rows[i],pc=rows[i-1].c;trs.push(Math.max(x.h-x.l,Math.abs(x.h-pc),Math.abs(x.l-pc)));}return trs.slice(-n).reduce((a,b)=>a+b,0)/Math.min(n,trs.length);}

@@ -12,6 +12,12 @@ def frame(rows):
     return pd.DataFrame(rows).rename(columns=dict(o='open', h='high', l='low', c='close', v='volume'))
 
 def run(task, q):
+    if task == 'terminal':
+        analyses = {tf:analyze(frame(bars)) for tf,bars in q['frames'].items() if len(bars)>=40}
+        selected = analyses[q['tf']]
+        table = {tf:{key:a[key] for key in ('trend','last_event','pd_zone','ema50','ema200')} for tf,a in analyses.items()}
+        return dict(table=table,signal=generate_signal(q['symbol'],analyses,q['tf'],list(analyses),q.get('params')),
+                    zones=(selected['obs']+selected['fvgs'])[-10:], events=selected['events'][-6:])
     if task in ('signal', 'backtest'):
         frames = {key:frame(rows) for key,rows in q['frames'].items()}
         if task == 'backtest':
