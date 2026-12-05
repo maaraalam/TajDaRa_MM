@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -69,21 +69,33 @@
 #candleCursor{position:absolute;top:23px;bottom:44px;border-left:1px dashed #bec9bf;pointer-events:none}
 </style>
   <title>TAJDARA M&M</title>
+<style>.lock-screen{background:radial-gradient(ellipse at 15% 10%,#294651,#0c1c26 64%)}
+.lock-card{background:#132c38;border-color:#3d5158}.lock-logo{background:#132c38}.lock-card .btn:not(.secondary){background:#eac88c;color:#152c37}.lock-card .lock-sub{color:#dbbf87}
+body.on-home{background:#0e202b;color:#edf2ef;font-family:Arial,sans-serif}
+.on-home .topbar{background:#102630;border-bottom-color:#31444e}.on-home .topbar .tag{color:#bdc9c6}.on-home .topbar>a{display:none}.on-home #refreshAll{margin-left:auto!important}
+.on-home .bottom-nav{background:#102630}.on-home .nav-btn.active{color:#f2cd8d}
+.on-home #view{max-width:1000px;margin:auto;padding:16px max(14px,env(safe-area-inset-right)) 30px;direction:rtl}.home-board{font-size:15px;line-height:1.5}
+.home-board h2{font-size:clamp(25px,4vw,36px);line-height:1.3}.home-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}.home-head time{color:#c5d1d1;font-size:12px}
+.home-gold{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:17px;padding:18px 20px;text-decoration:none;color:#202a2b;background:linear-gradient(105deg,#c19b55,#edd39c 65%,#f4dfaf);min-height:88px}.home-gold:before{content:"";position:absolute;z-index:-1;width:140px;height:140px;left:5%;top:-47px;border-radius:50%;border:9px double #74542138;box-shadow:0 0 0 8px #f8e7af33,0 0 0 10px #87642533}.home-gold strong{font-size:21px}.home-gold small,.home-tile small{display:block;margin-top:3px}.home-gold b{font-size:24px}
+.home-tools,.home-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 18px}.home-tile{color:#eef4f2;background:#193441;border:1px solid #354d58;text-align:right;padding:12px 14px;border-radius:14px;cursor:pointer;font:inherit;min-height:88px}.home-tile strong{display:block;font-size:17px}.home-tile small{font-size:12px;color:#c1cece}.home-tile svg{width:23px;height:23px;display:block;margin-bottom:6px;color:#dfbb78}
+.home-section{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-board h3{font-size:17px;margin:0}.home-section button{background:transparent;color:#efd199;border:1px solid #415862;border-radius:10px;padding:9px 12px;cursor:pointer}.home-figures{background:#162d38;border:1px solid #304954;border-radius:14px;gap:0;padding:5px}.home-figures>div{padding:8px 11px}.home-figures small,.home-board .venue{color:#adbfbe}.home-figures bdi{font-variant-numeric:tabular-nums;font-size:18px;display:block}.home-watch{background:#142b36;border:1px solid #304954;border-radius:14px;padding:0 13px;margin-top:9px;direction:ltr}.home-watch .market-row{border-color:#314550;cursor:pointer}.home-board button:focus-visible,.home-board a:focus-visible{outline:3px solid #ebcc8b}
+@media(min-width:700px){.home-tools,.home-figures{grid-template-columns:repeat(4,minmax(0,1fr))}.home-tile{padding:18px}.home-gold{min-height:104px}}
+</style>
 <link rel="stylesheet" href="./studio/style.css"><script defer src="./studio/ui.js"></script></head>
 <body>
   <div id="lockScreen" class="lock-screen">
-    <div class="lock-card">
+    <div class="lock-card" dir="rtl">
       <div class="lock-logo"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div>
       <h1>TAJDARA M&M</h1>
-      <div class="lock-sub">Secure local access</div>
-      <div id="lockBody"><div class="security-note" id="startupStatus">Starting secure access…</div></div>
+      <div class="lock-sub">میز معامله و گزارش بازار</div>
+      <div id="lockBody"><div class="security-note" id="startupStatus">در حال آماده‌سازی…</div></div>
     </div>
   </div>
   <header class="topbar">
-    <div class="brand"><div class="crown"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div><div><h1>TAJDARA M&M </h1><div class="tag">Universal Trader · Signals · Market Intelligence · Trade Journal</div></div></div>
+    <div class="brand"><div class="crown"><img src="icons/icon-180.png" alt="TAJDARA" style="display:block;width:100%;border-radius:inherit"></div><div><h1>TAJDARA M&M </h1><div class="tag">داشبورد معاملات</div></div></div>
     <a href="gold.html" lang="fa" style="margin-left:auto;color:#e3b869;padding:10px;text-align:center">گزارش طلا</a><button style="margin-left:0" id="refreshAll" class="icon-btn" aria-label="Refresh">↻</button>
   </header>
-  <div style="max-width:860px;margin:auto;padding:8px 14px 0;text-align:right"><button id="st-launch" class="btn secondary">میز معامله · ابزارهای دسکتاپ</button></div>
+  <button id="st-launch" hidden aria-hidden="true" tabindex="-1">میز معامله</button>
 <dialog id="studio" dir="rtl" lang="fa" aria-labelledby="st-title">
   <header><div><small>TAJDARA M&M</small><h2 id="st-title">میز معامله</h2></div><button id="st-close" aria-label="بازگشت به داشبورد">بازگشت</button></header>
   <nav aria-label="ابزارهای دسکتاپ"><button data-mode="scan">اسکنر</button><button data-mode="backtest">بک‌تست</button><button data-mode="coach">مربی</button><button data-mode="paper">دمو و ریسک</button></nav>
@@ -93,14 +105,14 @@
 
 <main id="view"></main>
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="dashboard"><span>⌂</span><small>Home</small></button>
-    <button class="nav-btn" data-tab="markets"><span>◫</span><small>Markets</small></button>
-    <button class="nav-btn" data-tab="analysis"><span>⌁</span><small>Analyze</small></button>
-    <button class="nav-btn" data-tab="planner"><span>◎</span><small>Plan</small></button>
-    <button class="nav-btn" data-tab="journal"><span>▤</span><small>Journal</small></button>
-    <button class="nav-btn" data-tab="alerts"><span>◉</span><small>Signals</small></button>
-    <button class="nav-btn" data-tab="news"><span>⚡</span><small>News</small></button>
-    <button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+    <button class="nav-btn active" data-tab="dashboard"><span>⌂</span><small>خانه</small></button>
+    <button class="nav-btn" data-tab="markets"><span>◫</span><small>بازار</small></button>
+    <button class="nav-btn" data-tab="analysis"><span>⌁</span><small>تحلیل</small></button>
+    <button class="nav-btn" data-tab="planner"><span>◎</span><small>پلن</small></button>
+    <button class="nav-btn" data-tab="journal"><span>▤</span><small>ژورنال</small></button>
+    <button class="nav-btn" data-tab="alerts"><span>◉</span><small>هشدار</small></button>
+    <button class="nav-btn" data-tab="news"><span>⚡</span><small>اخبار</small></button>
+    <button class="nav-btn" data-tab="settings"><span>⚙</span><small>تنظیمات</small></button>
   </nav>
   <div id="modal" class="modal hidden"><div id="modalCard" class="modal-card"></div></div>
   <script>
@@ -127,7 +139,7 @@ function authConfig(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'nul
 function resetLocalLockOnly(){if(confirm('Reset the local app password on this device? Journal and settings will be kept.')){localStorage.removeItem(AUTH_KEY);showLock('setup')}}
 function lockMarkup(mode='unlock'){
   const setup=mode==='setup';
-  $('#lockBody').innerHTML=`<div class="field"><label>${setup?'Create Password':'Password'}</label><input id="lockPass" type="password" autocomplete="${setup?'new-password':'current-password'}" placeholder="${setup?'Minimum 6 characters':'Enter password'}"></div>${setup?'<div class="field"><label>Confirm Password</label><input id="lockPass2" type="password" autocomplete="new-password" placeholder="Repeat password"></div>':''}<button id="lockAction" class="btn block">${setup?'Create Password':'Unlock'}</button><div id="lockError" class="lock-error"></div><div class="security-note">Password verification is local to this device. No account connection or password is sent to NX, TX, DX, GitHub or any server.</div><button type="button" class="btn secondary block" style="margin-top:10px" onclick="resetLocalLockOnly()">Reset Local Lock</button>`;
+  $('#lockBody').innerHTML=`<div class="field"><label>${setup?'ساخت رمز ورود':'رمز ورود'}</label><input id="lockPass" type="password" autocomplete="${setup?'new-password':'current-password'}" placeholder="${setup?'حداقل 6 کاراکتر':'رمزت را وارد کن'}"></div>${setup?'<div class="field"><label>تکرار رمز</label><input id="lockPass2" type="password" autocomplete="new-password" placeholder="رمز را دوباره وارد کن"></div>':''}<button id="lockAction" class="btn block">${setup?'ساخت رمز ورود':'ورود به میز معامله'}</button><div id="lockError" class="lock-error"></div><div class="security-note">این رمز مخصوص ورود به تاجدارا روی همین دستگاه است.</div><button type="button" class="btn secondary block" style="margin-top:10px" onclick="resetLocalLockOnly()">بازنشانی رمز این دستگاه</button>`;
   $('#lockAction').onclick=setup?createLocalPassword:unlockApp;
   $('#lockPass').addEventListener('keydown',e=>{if(e.key==='Enter'&&!setup)unlockApp()});
   setTimeout(()=>$('#lockPass')?.focus(),100);
@@ -136,16 +148,16 @@ function showLock(mode='unlock'){$('#lockScreen').classList.remove('hidden');loc
 function hideLock(){$('#lockScreen').classList.add('hidden')}
 async function createLocalPassword(){
   const p=$('#lockPass').value,p2=$('#lockPass2').value,err=$('#lockError');
-  if(p.length<6){err.textContent='Use at least 6 characters.';return}
-  if(p!==p2){err.textContent='Passwords do not match.';return}
+  if(p.length<6){err.textContent='حداقل 6 کاراکتر وارد کن.';return}
+  if(p!==p2){err.textContent='دو رمز یکسان نیستند.';return}
   try{const salt=crypto.getRandomValues(new Uint8Array(16));const iterations=180000;const hash=await passwordHash(p,salt,iterations);localStorage.setItem(AUTH_KEY,JSON.stringify({salt:b64(salt),hash,iterations,createdAt:Date.now()}));hideLock();startApp();toast('Password created');}catch(e){err.textContent=e?.message||'Could not create password on this device.'}
 }
 async function verifyPassword(p){const a=authConfig();if(!a)return false;const h=await passwordHash(p,unb64(a.salt),a.iterations||180000);return h===a.hash}
-async function unlockApp(){const p=$('#lockPass').value,err=$('#lockError');err.textContent='Checking…';try{if(await verifyPassword(p)){err.textContent='';hideLock();startApp();resetLockTimer()}else err.textContent='Incorrect password.'}catch(e){err.textContent=e?.message||'Could not verify password.'}}
+async function unlockApp(){const p=$('#lockPass').value,err=$('#lockError');err.textContent='در حال بررسی…';try{if(await verifyPassword(p)){err.textContent='';hideLock();startApp();resetLockTimer()}else err.textContent='رمز واردشده صحیح نیست.'}catch(e){err.textContent=e?.message||'Could not verify password.'}}
 function lockNow(){document.getElementById("st-close")?.click();if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null}if(signalTimer){clearInterval(signalTimer);signalTimer=null}if(newsTimer){clearInterval(newsTimer);newsTimer=null}showLock('unlock')}
 function resetLockTimer(){if($('#lockScreen')&&!$('#lockScreen').classList.contains('hidden'))return;clearTimeout(lockTimer);lockTimer=setTimeout(lockNow,LOCK_TIMEOUT_MS)}
-async function changePasswordModal(){modal(`<h2>Change Password</h2><div class="form-grid"><div class="field full"><label>Current Password</label><input id="cpOld" type="password" autocomplete="current-password"></div><div class="field full"><label>New Password</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="Minimum 6 characters"></div><div class="field full"><label>Confirm New Password</label><input id="cpNew2" type="password" autocomplete="new-password"></div></div><div id="cpError" class="lock-error"></div><div class="hr"></div><button class="btn block" onclick="saveNewPassword()">Change Password</button>`)}
-async function saveNewPassword(){const old=$('#cpOld').value,n=$('#cpNew').value,n2=$('#cpNew2').value,err=$('#cpError');if(!(await verifyPassword(old))){err.textContent='Current password is incorrect.';return}if(n.length<6){err.textContent='Use at least 6 characters.';return}if(n!==n2){err.textContent='New passwords do not match.';return}const salt=crypto.getRandomValues(new Uint8Array(16)),iterations=180000,hash=await passwordHash(n,salt,iterations);localStorage.setItem(AUTH_KEY,JSON.stringify({salt:b64(salt),hash,iterations,createdAt:Date.now()}));closeModal();toast('Password changed')}
+async function changePasswordModal(){modal(`<h2>Change Password</h2><div class="form-grid"><div class="field full"><label>Current Password</label><input id="cpOld" type="password" autocomplete="current-password"></div><div class="field full"><label>New Password</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="حداقل 6 کاراکتر"></div><div class="field full"><label>Confirm New Password</label><input id="cpNew2" type="password" autocomplete="new-password"></div></div><div id="cpError" class="lock-error"></div><div class="hr"></div><button class="btn block" onclick="saveNewPassword()">Change Password</button>`)}
+async function saveNewPassword(){const old=$('#cpOld').value,n=$('#cpNew').value,n2=$('#cpNew2').value,err=$('#cpError');if(!(await verifyPassword(old))){err.textContent='Current password is incorrect.';return}if(n.length<6){err.textContent='حداقل 6 کاراکتر وارد کن.';return}if(n!==n2){err.textContent='New passwords do not match.';return}const salt=crypto.getRandomValues(new Uint8Array(16)),iterations=180000,hash=await passwordHash(n,salt,iterations);localStorage.setItem(AUTH_KEY,JSON.stringify({salt:b64(salt),hash,iterations,createdAt:Date.now()}));closeModal();toast('Password changed')}
 function startApp(){if(!appStarted){appStarted=true;
   const link=new URLSearchParams(location.hash.slice(1));
   const item=state.symbols.find(m=>m.symbol===link.get('symbol')&&m.venue===link.get('venue'));
@@ -177,9 +189,34 @@ async function bnTicker(symbol){let r=await fetch(`https://api.binance.com/api/v
 async function nxTicker(symbol){let r=await fetch(`https://apiv2.nobitex.ir/v3/orderbook/${encodeURIComponent(symbol)}`);let d=await r.json();let f=symbol.endsWith('IRT')?10:1;return {price:+d.lastTradePrice/f,change:0};}
 async function refreshPrices(){let tasks=state.symbols.map(async s=>{let k=pkey(s.venue,s.symbol);try{if(s.venue==='TX')prices[k]=await txTicker(s.symbol);else if(s.venue==='BN')prices[k]=await bnTicker(s.symbol);else if(s.venue==='NX')prices[k]=await nxTicker(s.symbol);else prices[k]={price:+state.settings.dxGoldPrice||0,change:0};}catch(e){prices[k]=prices[k]||{price:0,change:0,error:true}}});await Promise.all(tasks);if(tab!=='markets')render();}
 function nav(){$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
-function render(){nav();({dashboard:renderDashboard,markets:renderMarkets,analysis:renderAnalysis,planner:renderPlanner,journal:renderJournal,alerts:renderAlerts,news:renderNews,settings:renderSettings}[tab])();}
+function render(){document.body.classList.toggle("on-home",tab==="dashboard");nav();({dashboard:renderDashboard,markets:renderMarkets,analysis:renderAnalysis,planner:renderPlanner,journal:renderJournal,alerts:renderAlerts,news:renderNews,settings:renderSettings}[tab])();}
 function realizedPL(t){let buys=(t.fills||[]).filter(f=>f.type==='BUY'),sells=(t.fills||[]).filter(f=>f.type==='SELL');let bq=buys.reduce((a,x)=>a+x.qty,0),bc=buys.reduce((a,x)=>a+x.qty*x.price+(x.fee||0),0),sq=sells.reduce((a,x)=>a+x.qty,0),sv=sells.reduce((a,x)=>a+x.qty*x.price-(x.fee||0),0);let avg=bq?bc/bq:0;return {bq,sq,avg,pl:sv-sq*avg,open:Math.max(0,bq-sq)};}
-function renderDashboard(){let realized=state.journal.reduce((a,t)=>a+realizedPL(t).pl,0),open=state.journal.filter(t=>realizedPL(t).open>0).length;$('#view').innerHTML=`<div class="grid two"><div class="card"><div class="label">Trading Capital</div><div class="metric">${fmt(state.settings.capital,0)}</div><div class="subtle">TOMAN</div></div><div class="card"><div class="label">Realized P/L</div><div class="metric small ${realized>=0?'pos':'neg'}">${fmt(realized,0)}</div><div class="subtle">TOMAN</div></div><div class="card"><div class="label">Open Trades</div><div class="metric">${open}</div></div><div class="card"><div class="label">Risk / Trade</div><div class="metric">${fmt(state.settings.riskPct,1)}%</div></div></div><div class="section-title"><h2>Watchlist</h2><div class="row"><button onclick="tab='markets';render()">Open Pro Chart</button><button onclick="refreshPrices()">Refresh</button></div></div><div class="card">${state.symbols.slice(0,7).map(marketRow).join('')}</div><div class="warning">Public market data only. No account connection, API key, balance access, order access or automatic execution. Signal watches run while this PWA is open; the optional Cloudflare Telegram Worker can monitor synced watches 24/7.</div>`;}
+const homeTools=[
+ ['scan','اسکنر بازار','تحلیل واچ‌لیست','M3 17l5-6 4 3 8-9 M16 5h4v4'],
+ ['backtest','بک‌تست','آزمون روی کندل‌های گذشته','M4 4v16h17 M8 16v-4 M13 16V7 M18 16v-6'],
+ ['coach','مربی اسمارت‌مانی','تمرین کندل‌به‌کندل','M2 9l10-5 10 5-10 5z M6 11v5q6 5 12 0v-5'],
+ ['paper','دمو و ریسک','حساب و معاملات آزمایشی','M12 3l8 3v5q0 6-8 10-8-4-8-10V6z M8 12l3 3 5-6']
+];
+function renderDashboard(){
+ const pl=state.journal.reduce((total,t)=>total+realizedPL(t).pl,0);
+ const open=state.journal.filter(t=>realizedPL(t).open>0).length;
+ const figures=[['سرمایه (تومان)',fmt(state.settings.capital,0)],['سود و زیان محقق‌شده (تومان)',fmt(pl,0)],['معاملات باز',fmt(open,0)],['ریسک هر معامله',fmt(state.settings.riskPct,2)+'%']];
+ const date=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(Date.now());
+ $('#view').innerHTML=`<div class="home-board"><div class="home-head"><h2>میز معامله</h2><time>${date}</time></div>
+ <a href="./gold.html" class="home-gold"><div><strong>گزارش طلا و دلار</strong><small>قیمت بازار و حباب طلا، آب‌شده و سکه</small></div><b aria-hidden="true">←</b></a>
+ <div class="home-tools">${homeTools.map(([mode,title,hint,path])=>`<button type="button" class="home-tile" data-open-studio="${mode}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg><strong>${title}</strong><small>${hint}</small></button>`).join('')}</div>
+ <h3>خلاصهٔ ژورنال</h3><div class="home-figures">${figures.map(([label,value])=>`<div><small>${label}</small><bdi dir="ltr">${value}</bdi></div>`).join('')}</div>
+ <div class="home-section"><h3>واچ‌لیست من</h3><button type="button" onclick="tab='markets';render()">نمودار بازار ←</button></div><div class="home-watch">${state.symbols.slice(0,7).map(marketRow).join('')||'هنوز نمادی ثبت نشده است.'}</div></div>`;
+}
+$('#view').addEventListener('click',event=>{
+ const tile=event.target.closest('[data-open-studio]');
+ if(!tile)return;
+ const panel=document.getElementById('studio');
+ // Use the existing authenticated Studio entry point and its tab controls.
+ $('#st-launch').click();
+ if(panel.open){panel.querySelector('[data-mode="'+tile.dataset.openStudio+'"]').click();}
+ else{toast('ابزارهای میز معامله بارگیری نشدند. صفحه را تازه کن.');}
+});
 function marketRow(s){let p=prices[pkey(s.venue,s.symbol)]||{},val=p.price?fmt(p.price,p.price<100?4:0):'—';return `<div class="market-row" onclick="tab='markets';selectWorkspaceMarket('${s.venue}','${s.symbol}')"><div><div class="symbol">${s.label}</div><div class="venue">${VENUE_LABEL[s.venue]}</div></div><div><div class="price">${val}</div><div class="chg ${p.change>=0?'pos':'neg'}">${p.change?fmt(p.change,2)+'%':' '}</div></div></div>`;}
 function renderMarkets(){
   let sel=state.symbols.find(x=>x.venue===marketSelection.venue&&x.symbol===marketSelection.symbol)||state.symbols[0];

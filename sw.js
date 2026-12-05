@@ -1,4 +1,4 @@
-const CACHE='tajdara-mm-studio-1';
+const CACHE='tajdara-mm-home-2';
 const files=['./','./index.html','./manifest.webmanifest','./report.js','./gold.html','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 files.push('./studio/style.css','./studio/ui.js');
 const assets=new Set(files.map(p=>new URL(p,self.registration.scope).href));
