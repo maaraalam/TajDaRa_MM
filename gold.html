@@ -1,0 +1,24 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10283a"><title>TAJDARA | گزارش طلا</title>
+<style>*{box-sizing:border-box}body{background:#f6f5ef;color:#10283a;font:16px/1.7 Tahoma,Arial,sans-serif;margin:0}header,main{max-width:680px;margin:auto;padding:16px}header{display:flex;align-items:center;gap:10px}header img{width:42px;border-radius:12px}header strong{letter-spacing:.1em}header a{margin-inline-start:auto}h1{font-size:26px;margin:0}button,a{color:#173d48}button{padding:9px 15px;background:#143541;color:white;border:none;border-radius:8px;font:inherit;cursor:pointer}button:disabled{opacity:.6}#photo{width:100%;border-radius:12px}pre,output{font:inherit;white-space:pre-wrap}details{padding:16px;border:1px solid #bac6c5;border-radius:12px;margin:16px 0}label{display:block;margin:8px 0}input,select{width:100%;padding:8px;font:inherit}output{display:block;margin-top:12px}summary{cursor:pointer;font-weight:bold}</style>
+<header><img src="icons/icon-180.png" alt=""><strong>TAJDARA</strong><a id="home" href="./index.html">داشبورد</a></header><main><h1>گزارش طلا و سکه</h1><button id="refresh">دریافت آخرین گزارش</button> <a href="https://t.me/Tajdara_mm_signal_bot">ربات تاجدار ↗</a><p role="status" id="status"></p><img id="photo" alt="جدول قیمت بازار و حباب طلا و سکه" hidden><pre id="notes"></pre>
+<details><summary>محاسبهٔ دستی حباب</summary><form id="manual"><label>دارایی<select id="kind"><option value="18">طلای 18 عیار، هر گرم</option><option value="melt">آب‌شده، هر مثقال 705</option></select></label><label>اونس جهانی (دلار)<input id="ounce" inputmode="decimal" required dir="ltr"></label><label>دلار آزاد (تومان)<input id="fx" inputmode="decimal" required dir="ltr"></label><label>قیمت بازار دارایی انتخابی (تومان)<input id="market" inputmode="decimal" required dir="ltr"></label><button>محاسبه</button><output id="result"></output></form></details></main>
+<script src="./report.js"></script><script>
+const el=id=>document.getElementById(id);
+const latin=t=>t.replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
+if(location.protocol==='file:')el('home').hidden=true;
+el('manual').onsubmit=e=>{e.preventDefault();try{el('result').textContent=latin(goldRow(el('kind').value,...['ounce','fx','market'].map(k=>numberArg(normalized(el(k).value.trim())))))}catch{el('result').textContent='هر سه قیمت باید عددی بزرگ‌تر از صفر باشند.'}};
+let objectURL;
+async function refresh(){
+ el('refresh').disabled=true;el('status').textContent='در حال دریافت نرخ‌ها…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const res=await fetch('https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json',{cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error();
+  const report=makeReport(await res.json());el('notes').textContent=latin(report.caption);
+  const blob=await card(report);if(objectURL)URL.revokeObjectURL(objectURL);
+  objectURL=URL.createObjectURL(blob);el('photo').src=objectURL;el('photo').hidden=false;el('status').textContent='';
+ }catch{el('status').textContent='به‌روزرسانی گزارش کامل نشد. اتصال اینترنت را بررسی کن یا از محاسبهٔ دستی استفاده کن.'}
+ finally{clearTimeout(timer);el('refresh').disabled=false;}
+}
+el('refresh').onclick=refresh;refresh();
+</script></html>
